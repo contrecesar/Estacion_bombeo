@@ -18,6 +18,10 @@
     --pipeline-base: #555555;
 }
 
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
 body {
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     background-color: var(--industrial-gray);
@@ -566,13 +570,15 @@ header {
 /* --- RESPONSIVE DESIGN --- */
 @media (max-width: 1024px) {
     .dashboard-grid {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
+        max-width: 100%;
     }
 }
 
 @media (max-width: 768px) {
     body {
         padding: 10px 0;
+        overflow-x: hidden;
     }
 
     .main-container-industrial {
@@ -584,11 +590,11 @@ header {
     }
 
     .ai-components-grid {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
     }
     
     .ai-reasoning-flow {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
         text-align: center;
     }
 
@@ -597,11 +603,12 @@ header {
     }
     
     .control-panel {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
     }
 
     .area-synoptic {
         overflow-x: auto;
+        max-width: 100%;
     }
 
     .simulation-area-advanced {
@@ -614,6 +621,6 @@ header {
     }
     
     .kpi-container {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
     }
 }

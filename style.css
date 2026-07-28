@@ -36,7 +36,9 @@ body {
     border-radius: 15px;
     box-shadow: 0 0 30px rgba(0,0,0,0.5);
     border: 4px solid #444;
-    width: 900px;
+    width: 95%;
+    max-width: 900px;
+    box-sizing: border-box;
 }
 
 header {
@@ -429,8 +431,10 @@ header {
     padding: 25px;
     border-radius: 12px;
     border: 3px solid var(--border-gray);
-    width: 1100px; /* Ampliado para soportar la visualización doble */
+    width: 95%;
+    max-width: 1100px; /* Ampliado para soportar la visualización doble */
     box-shadow: 0 10px 40px rgba(0,0,0,0.8);
+    box-sizing: border-box;
 }
 
 /* Distribución General en Rejilla */
@@ -557,4 +561,59 @@ header {
 
 .control-widget {
     margin: 10px 0;
+}
+
+/* --- RESPONSIVE DESIGN --- */
+@media (max-width: 1024px) {
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    body {
+        padding: 10px 0;
+    }
+
+    .main-container-industrial {
+        width: 100%;
+        border-radius: 0;
+        border-left: none;
+        border-right: none;
+        padding: 15px;
+    }
+
+    .ai-components-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .ai-reasoning-flow {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+
+    .ai-output-actions {
+        margin-top: 15px;
+    }
+    
+    .control-panel {
+        grid-template-columns: 1fr;
+    }
+
+    .area-synoptic {
+        overflow-x: auto;
+    }
+
+    .simulation-area-advanced {
+        min-width: 700px; /* Mantiene la disposición del sinóptico sin aplastar los nodos */
+    }
+    
+    .btn-group {
+        flex-direction: column;
+        gap: 15px;
+    }
+    
+    .kpi-container {
+        grid-template-columns: 1fr;
+    }
 }
